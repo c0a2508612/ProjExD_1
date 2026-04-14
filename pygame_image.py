@@ -11,6 +11,9 @@ def main():
     clock  = pg.time.Clock()
     # 練習1 画像をロード
     bg_img = pg.image.load("fig/pg_bg.jpg")
+    # 練習3: こうかとんの画像をロードして、左右反転jする
+    kt_img = pg.image.load("fig/3.png")
+    kt_img = pg.transform.flip(kt_img, True, False)
     tmr = 0
     while True:
         for event in pg.event.get():
@@ -18,6 +21,8 @@ def main():
 
         #練習2 スクリーンSurfaceにblitする
         screen.blit(bg_img, [0, 0])
+        # 練習4 こうかとんのSurfaceをBlitoする
+        screen.blit(kt_img, (300, 200))
         pg.display.update()
         tmr += 1        
         clock.tick(10)
