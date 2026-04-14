@@ -16,25 +16,45 @@ def main():
     # 練習3: こうかとんの画像をロードして、左右反転
     kt_img = pg.image.load("fig/3.png")
     kt_img = pg.transform.flip(kt_img, True, False)
+    kt_flipped_img = pg.transform.flip(kt_img, False, False)
     tmr = 0
+
+    # 練習10.1 こうかとんrect取得
+    kt_rct = kt_img.get_rect()
+    # 練習10.2 初期座標を設定
+    kt_rct.center = 300, 200
 
     while True:
         for event in pg.event.get():
             if event.type == pg.QUIT: return
         x = tmr
         x = tmr % 3200
-        #練習2 スクリーンSurfaceにblitする
+        # 練習2 スクリーンSurfaceにblitする
         screen.blit(bg_img, (-x, 0))
-        #練習7 残像を回避
+        # 練習7 残像を回避
         screen.blit(bg_flipped_img, (-x+1600, 0))
         screen.blit(bg_img, (-x+3200, 0))
         # 練習4 こうかとんのSurfaceをblitする
-        screen.blit(kt_img, (300, 200))
         screen.blit(bg_img, (1600, 0))
-        pg.display.update()
         tmr += 1        
         # 練習6 FPSを200に変更
         clock.tick(200)
+
+        # 練習10.3 キー押下状態を取得
+        key_list = pg.key.get_pressed()
+        # 練習10.4 移動量を設定
+        if key_list[pg.K_UP]:
+            kt_rct.move_ip((0, -1))
+        if key_list[pg.K_DOWN]:
+            kt_rct.move_ip((0, 1))
+        if key_list[pg.K_LEFT]:
+            kt_rct.move_ip((-1, 0))
+        if key_list[pg.K_RIGHT]:
+            kt_rct.move_ip((1, 0))
+
+        screen.blit(kt_img, kt_rct)
+        
+        pg.display.update()
 
 
 if __name__ == "__main__":
