@@ -51,6 +51,9 @@ def main():
             kt_rct.move_ip((-1, 0))
         if key_list[pg.K_RIGHT]:
             kt_rct.move_ip((1, 0))
+        else:
+            # 演習1 何も押してないときの左移動
+            kt_rct.move_ip(-1, 0)
 
         screen.blit(kt_img, kt_rct)
         
