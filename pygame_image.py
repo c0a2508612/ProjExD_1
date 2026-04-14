@@ -42,18 +42,19 @@ def main():
 
         # 練習10.3 キー押下状態を取得
         key_list = pg.key.get_pressed()
-        # 練習10.4 移動量を設定
+        # 演習2 move_ipメソッドを削減
+        kt_x = -1
+        kt_y = 0
         if key_list[pg.K_UP]:
-            kt_rct.move_ip((0, -1))
+            kt_y = -1
         if key_list[pg.K_DOWN]:
-            kt_rct.move_ip((0, 1))
+            kt_y = 1
         if key_list[pg.K_LEFT]:
-            kt_rct.move_ip((-1, 0))
+            kt_x = -1
         if key_list[pg.K_RIGHT]:
-            kt_rct.move_ip((1, 0))
-        else:
-            # 演習1 何も押してないときの左移動
-            kt_rct.move_ip(-1, 0)
+            kt_x = 1
+
+        kt_rct.move_ip(kt_x, kt_y)
 
         screen.blit(kt_img, kt_rct)
         
