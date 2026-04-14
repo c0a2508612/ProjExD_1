@@ -15,17 +15,22 @@ def main():
     kt_img = pg.image.load("fig/3.png")
     kt_img = pg.transform.flip(kt_img, True, False)
     tmr = 0
+
+    # 練習5 背景を動かす
+    x = 0
     while True:
         for event in pg.event.get():
             if event.type == pg.QUIT: return
-
+        x -= 20
         #練習2 スクリーンSurfaceにblitする
-        screen.blit(bg_img, [0, 0])
+        screen.blit(bg_img, [x, 0])
         # 練習4 こうかとんのSurfaceをBlitoする
         screen.blit(kt_img, (300, 200))
         pg.display.update()
         tmr += 1        
-        clock.tick(10)
+        # 練習6 FPSを200に変更
+        # 変更
+        clock.tick(200)
 
 
 if __name__ == "__main__":
